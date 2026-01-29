@@ -1,0 +1,17 @@
+import express from "express";
+import { registerUser, loginUser, getNonAdminUsers,getProfile,
+  updateUser,
+  deleteUser } from "../controllers/authController.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+
+router.post("/register", registerUser);
+router.post("/login", loginUser);
+router.get("/profile", authMiddleware,getProfile );
+router.get("/users", getNonAdminUsers);
+router.put("/users/:id",  authMiddleware,updateUser);
+router.delete("/users/:id",authMiddleware, deleteUser);
+
+
+export default router;
